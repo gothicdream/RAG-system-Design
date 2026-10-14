@@ -1,0 +1,32 @@
+# Virtual environments (including .senv)
+.senv/
+.venv/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Environment variables & secrets
+.env.local
+
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.ipynb_checkpoints/
+
+# Data & large binaries (prevents pushing multi-MB PDFs & binary indexes)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*.pkl
+data/processed/*.faiss
+qdrant_db/
+*.pkl
+
+# Editor & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
