@@ -1,6 +1,8 @@
 """
 Multi-format document loader with graceful fallbacks.
 Supports .txt, .md, .pdf, .docx
+
+Handles reading text from multiple file formats (.txt, .md, .pdf, .docx) found in C:\RAG(system design Q&A)\Data.
 """
 import os
 from pathlib import Path

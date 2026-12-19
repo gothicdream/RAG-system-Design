@@ -1,32 +1,43 @@
-# Virtual environments (including .senv)
+# Virtual environments
 .senv/
 .venv/
-env/
 venv/
-ENV/
-env.bak/
-venv.bak/
+env/
 
-# Environment variables & secrets
-.env.local
-
-# Python bytecode & cache
+# Python cache
 __pycache__/
-*.py[cod]
-*$py.class
-*.ipynb_checkpoints/
+*.pyc
+*.pyo
+.pytest_cache/
 
-# Data & large binaries (prevents pushing multi-MB PDFs & binary indexes)
-data/raw/*
-!data/raw/.gitkeep
-data/processed/*.pkl
-data/processed/*.faiss
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Vector database
 qdrant_db/
-*.pkl
+qdrant_storage/
 
-# Editor & OS files
+# Generated knowledge graph
+Data/knowledge_graph.pkl
+
+# Nested Git repository
+/RAG-system-Design/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs and cache
+*.log
+.cache/
+
+# IDE
 .vscode/
 .idea/
+
+# Operating system
 .DS_Store
 Thumbs.db
-desktop.ini

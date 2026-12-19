@@ -1,0 +1,9 @@
+question,faithfulness,answer_relevancy,context_precision,context_recall,top_context_snippet
+How does Dynamo handle membership and failure detection?,1.0,0.4481,1.0,0.0,"leaves the system thereby requiring the tree(s) to be recalculated. 
+This issue is addressed, however , by the refined p..."
+What are vector clocks and how are they used for conflict resolution in Dynamo?,1.0,0.6149,1.0,1.0,"between different versions of th e same object. A vector clock is 
+effectively a list of (node, counter) pairs. One vect..."
+What role do Merkle trees play in Amazon Dynamo?,1.0,0.5815,1.0,1.0,"synchronization) protocol to keep the replicas synchronized. 
+To detect the inconsistencies be tween replicas faster and..."
+How does LLM-as-a-judge evaluate bias and consistency?,1.0,0.7013,0.8333,1.0,"involvement, enabling scalable benchmarks and fast iterations. Additionally, LLM judges provide
+not only scores but also..."
