@@ -45,7 +45,7 @@ This project explores a graph-augmented RAG approach to technical question answe
 </tr>
 </table>
 
-## System architectur
+## System architecture
 
 The following diagram is a **conceptual system design**. Consult the notebook and source for the precise retrieval algorithm, graph integration and model configuration.
 
