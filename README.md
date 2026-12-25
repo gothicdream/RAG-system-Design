@@ -1,254 +1,218 @@
+<a name="readme-top"></a>
+
 <div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:0D1117,50:164E63,100:2563EB&amp;height=220&amp;section=header&amp;text=Graph-Augmented%20RAG&amp;fontSize=42&amp;fontColor=FFFFFF&amp;fontAlignY=39&amp;desc=System%20Design%20%7C%20Technical%20Q%26A&amp;descSize=18&amp;descAlignY=60" width="100%" alt="Graph-Augmented RAG — System Design and Technical Q&A" />
-
-<h3>Retrieve evidence. Connect concepts. Generate grounded answers.</h3>
-
-<p>A research-oriented retrieval-augmented generation project for technical questions and distributed systems.</p>
-
-<a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-0D1117?style=for-the-badge&amp;logo=python&amp;logoColor=FFD43B" alt="Python" /></a>
-<a href="https://jupyter.org/"><img src="https://img.shields.io/badge/Jupyter-0D1117?style=for-the-badge&amp;logo=jupyter&amp;logoColor=F37626" alt="Jupyter" /></a>
-<a href="https://qdrant.tech/"><img src="https://img.shields.io/badge/Qdrant-0D1117?style=for-the-badge&amp;logoColor=white" alt="Qdrant" /></a>
-<a href="https://docs.ragas.io/"><img src="https://img.shields.io/badge/RAGAS-0D1117?style=for-the-badge&amp;logoColor=white" alt="RAGAS" /></a>
-
-<br />
-
-<a href="https://github.com/gothicdream/RAG-system-Design/stargazers"><img src="https://img.shields.io/github/stars/gothicdream/RAG-system-Design?style=flat-square&amp;color=38BDF8" alt="Stars" /></a>
-<a href="https://github.com/gothicdream/RAG-system-Design/network/members"><img src="https://img.shields.io/github/forks/gothicdream/RAG-system-Design?style=flat-square&amp;color=38BDF8" alt="Forks" /></a>
-<a href="https://github.com/gothicdream/RAG-system-Design/commits/main/"><img src="https://img.shields.io/github/last-commit/gothicdream/RAG-system-Design?style=flat-square&amp;color=22C55E" alt="Last commit" /></a>
-
-<br />
-<br />
-
-<a href="#objective">Objective</a> · <a href="#system-architecture">Architecture</a> · <a href="#getting-started">Setup</a> · <a href="#evaluation">Evaluation</a> · <a href="#repository-structure">Project structure</a>
-
+  <h1><img src="docs/readme/graph-header.svg" width="100%" alt="Graph-Augmented RAG — Technical Q&amp;A for distributed systems" /></h1>
+  <p>
+    <a href="https://www.python.org/"><img alt="Python" src="https://img.shields.io/badge/Python-101D35?style=for-the-badge&amp;logo=python&amp;logoColor=FFD56A" /></a>
+    <a href="https://jupyter.org/"><img alt="Jupyter" src="https://img.shields.io/badge/Jupyter-101D35?style=for-the-badge&amp;logo=jupyter&amp;logoColor=FF9567" /></a>
+    <a href="https://qdrant.tech/"><img alt="Qdrant" src="https://img.shields.io/badge/Qdrant-101D35?style=for-the-badge&amp;logo=qdrant&amp;logoColor=FF7398" /></a>
+    <a href="https://docs.ragas.io/"><img alt="RAGAS" src="https://img.shields.io/badge/RAGAS-101D35?style=for-the-badge" /></a>
+  </p>
+  <p><strong>Can a knowledge graph help a language model explain a stale read?</strong></p>
+  <p>
+    <a href="Test.ipynb"><strong>Open notebook</strong></a> &nbsp;·&nbsp;
+    <a href="#quickstart">Quickstart</a> &nbsp;·&nbsp;
+    <a href="#architecture">Architecture</a> &nbsp;·&nbsp;
+    <a href="#evaluation">Evaluation</a> &nbsp;·&nbsp;
+    <a href="Data/ragas_evaluation_scorecard.csv"><strong>View scorecard</strong></a>
+  </p>
 </div>
 
----
+## Why did the old name come back?
 
-## Objective
+> I changed my display name from Sam to Sammy. The app said “Saved.” Why did I see Sam again when I refreshed?
 
-A conventional language model may produce plausible answers without evidence from the technical material a developer actually wants to consult. System design questions also frequently involve relationships between concepts: replication, consistency, availability, partitioning and failure recovery.
+**Graph-Augmented RAG** is a notebook experiment in retrieval-augmented generation for system design questions. It explores how vector search and a knowledge graph can bring together evidence from different documents.
 
-This project explores a graph-augmented RAG approach to technical question answering. Its goal is to combine document retrieval with structured concept relationships, and evaluate answer quality using a repeatable workflow rather than relying on intuition alone.
+Consider this example. The app writes to a primary database and reads from a replica.
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<h3>01 / The problem</h3>
-<ul><li>Technical knowledge is distributed across documents.</li><li>Questions often require related concepts, not isolated passages.</li><li>Fluent answers are not necessarily grounded answers.</li></ul>
-</td>
-<td width="50%" valign="top">
-<h3>02 / The approach</h3>
-<ul><li>Prepare documents as searchable chunks.</li><li>Explore vector retrieval and knowledge graph context.</li><li>Measure retrieval and response quality with evaluation.</li></ul>
-</td>
-</tr>
-</table>
+| Event | Primary | Read replica |
+| --- | :---: | :---: |
+| Before the edit | `Sam` | `Sam` |
+| The primary confirms the write | `Sammy` | `Sam` |
+| The refresh reads from the replica | `Sammy` | **`Sam`** |
+| The replica catches up | `Sammy` | `Sammy` |
 
-## System architecture
+**Why the answer needs two pieces of evidence**
 
-The following diagram is a **conceptual system design**. Consult the notebook and source for the precise retrieval algorithm, graph integration and model configuration.
+1. **Write acknowledgement.** With asynchronous replication, the primary can confirm the save before the replica applies it.
+2. **Read routing.** If the refresh reaches that replica during the delay, the app can still display `Sam`.
+
+Try the question in [the notebook](Test.ipynb). Does Qdrant retrieve evidence for both steps? If it finds only the first, which linked concept could lead to the second?
+
+## Architecture
+
+In this conceptual design, the dashed line shows where related concepts could add context to vector search. See [the notebook](Test.ipynb) for the retrieval logic and model settings.
 
 ```mermaid
-flowchart TD
-    subgraph OFF[01 · Knowledge preparation]
-      D[Technical documents] --> I[Document ingestion]
-      I --> C[Processed chunks]
-      C --> V[Vector index / Qdrant]
-      C --> G[Knowledge graph]
-    end
-    subgraph ON[02 · Question answering]
-      Q[User question] --> R[Retrieve relevant context]
-      V --> R
-      G -. Related concepts .-> R
-      R --> P[Context assembly]
-      Q --> P
-      P --> L[Language model]
-      L --> A[Generated answer]
-    end
-    subgraph EV[03 · Quality evaluation]
-      A --> E[RAGAS evaluation]
-      R --> E
-      E --> S[Evaluation scorecard]
-    end
-    classDef input fill:#1E3A8A,stroke:#60A5FA,color:#FFFFFF;
-    classDef engine fill:#164E63,stroke:#22D3EE,color:#FFFFFF;
-    classDef graph fill:#4C1D95,stroke:#A78BFA,color:#FFFFFF;
-    classDef output fill:#14532D,stroke:#4ADE80,color:#FFFFFF;
-    class D,Q input;
-    class I,C,V,R,P,L engine;
-    class G graph;
-    class A,E,S output;
+flowchart LR
+    D["Text chunks"] --> V["Qdrant"]
+    D --> G["Concept graph"]
+    V --> C["Retrieved context"]
+    G -.-> C
+    Q["Question"] --> V
+    Q --> A["LLM answer"]
+    C --> A
+    C --> E["RAGAS"]
+    A --> E
+
+    classDef input fill:#132744,stroke:#7EA6DC,color:#F0F6FF
+    classDef search fill:#0B3A41,stroke:#50E3CA,color:#D9FFF6
+    classDef concepts fill:#332852,stroke:#B6A0FF,color:#F4EFFF
+    classDef result fill:#15375F,stroke:#69C4FF,color:#E4F6FF
+    class D,Q input
+    class V,C search
+    class G concepts
+    class A,E result
 ```
 
-### Engineering components
+<details>
+<summary><strong>Project files and local indexes</strong></summary>
 
-| Component | Responsibility | Project reference |
-|:--|:--|:--|
-| Document ingestion | Load and prepare source material | [`ingestion/loaders.py`](ingestion/loaders.py) |
-| Processed corpus | Store reusable text chunks | [`Data/processed_chunks.json`](Data/processed_chunks.json) |
-| Vector store | Persist local Qdrant index data | `qdrant_db/` (local) |
-| Knowledge graph | Serialized graph artifact | `Data/knowledge_graph.pkl` (local) |
-| Experimentation | Notebook-based project workflow | [`Test.ipynb`](Test.ipynb) |
-| Evaluation | Inspect evaluation implementation and outputs | [`Evals/`](Evals/) |
-| Scorecard | Recorded RAGAS evaluation results | [`Data/ragas_evaluation_scorecard.csv`](Data/ragas_evaluation_scorecard.csv) |
+| Path | What to look for |
+| --- | --- |
+| [`Test.ipynb`](Test.ipynb) | Setup, model configuration and experiments |
+| [`ingestion/loaders.py`](ingestion/loaders.py) | How source documents are loaded |
+| [`Data/processed_chunks.json`](Data/processed_chunks.json) | Text units available for indexing |
+| `qdrant_db/` | Local Qdrant vector index |
+| `Data/knowledge_graph.pkl` | Local graph of concept relationships |
+| [`Evals/`](Evals/) | Evaluation code and metric settings |
+| [`Data/ragas_evaluation_scorecard.csv`](Data/ragas_evaluation_scorecard.csv) | Recorded evaluation results |
 
-## Technology stack
+</details>
 
-| Technology | Purpose |
-|:--|:--|
-| [Python](https://www.python.org/) | Data processing and RAG implementation |
-| [Jupyter](https://jupyter.org/) | Interactive experiments and workflow execution |
-| [Qdrant](https://qdrant.tech/) | Vector storage and semantic retrieval |
-| [RAGAS](https://docs.ragas.io/) | RAG quality evaluation |
-| Knowledge graph | Representation of relationships among concepts |
+## Quickstart
 
-Model names, embedding dimensions and package versions should be taken from the implementation and dependency configuration, not inferred from the architecture.
+Use a Python version compatible with the notebook dependencies. Choose your platform below.
 
-## Getting started
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/gothicdream/RAG-system-Design.git
-cd RAG-system-Design
-```
-
-### 2. Create a virtual environment
+### 1. Clone and set up Python
 
 <details open>
-<summary><b>Windows / PowerShell</b></summary>
+<summary><strong>Windows · PowerShell</strong></summary>
 
 ```powershell
+git clone https://github.com/gothicdream/RAG-system-Design.git
+Set-Location -Path RAG-system-Design
 python -m venv .senv
 .\.senv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
+if (Test-Path -LiteralPath .\requirements.txt) { python -m pip install -r requirements.txt }
+python -m pip install jupyterlab ipykernel
 ```
 
-If PowerShell blocks activation, use `.\.senv\Scripts\python.exe` to run Python directly.
+If script activation is blocked, skip the activation line and use `.\.senv\Scripts\python.exe` in place of `python` for the remaining commands.
 
 </details>
 
 <details>
-<summary><b>Linux / macOS</b></summary>
+<summary><strong>macOS · Linux</strong></summary>
 
 ```bash
+git clone https://github.com/gothicdream/RAG-system-Design.git
+cd RAG-system-Design
 python3 -m venv .senv
 source .senv/bin/activate
 python -m pip install --upgrade pip
+if [ -f requirements.txt ]; then python -m pip install -r requirements.txt; fi
+python -m pip install jupyterlab ipykernel
 ```
 
 </details>
 
-### 3. Install dependencies
+### 2. Check the project settings
 
-If a `requirements.txt` file is provided in the repository:
+- **Packages** — If there is no `requirements.txt`, review the setup cells in [`Test.ipynb`](Test.ipynb) and the imports in [`ingestion/`](ingestion/) and [`Evals/`](Evals/). Install the required packages in the same environment.
+- **Models** — Check which providers the notebook uses. Set any required credentials locally using the variable names in the code. Keep secrets out of Git and notebook outputs.
+- **Data** — Check source paths, collection names and embedding settings before indexing.
 
-```bash
-python -m pip install -r requirements.txt
-```
-
-Otherwise, follow the dependency manifest if present, or review installation cells and imports in `Test.ipynb`, `ingestion/` and `Evals/`. Use a Python version compatible with those dependencies.
-
-Install JupyterLab and the kernel package if they are not already installed:
+### 3. Open the notebook
 
 ```bash
-python -m pip install jupyterlab ipykernel
+python -m jupyterlab Test.ipynb
 ```
 
-### 4. Configure the environment
-
-Review the notebook configuration for the required models, credentials, collection settings and source data paths. Set provider credentials locally using the exact variable names expected by the code. Never commit API keys or private data.
+Select the kernel for `.senv`. Run setup and data preparation first, then build any missing indexes before running the query cells. Try the [display-name question](#why-did-the-old-name-come-back) and inspect the retrieved passages alongside the answer.
 
 > [!IMPORTANT]
-> `qdrant_db/` and `Data/knowledge_graph.pkl` may be excluded from version control. A fresh clone may require running the document preparation, indexing and graph-building cells before attempting a query. Only load trusted pickle artifacts.
+> A fresh clone may lack `qdrant_db/` and `Data/knowledge_graph.pkl`. Rebuild missing artifacts from trusted data. Only load pickle files from sources you trust.
 
-### 5. Run the notebook
+<details>
+<summary><strong>Jupyter does not list the environment</strong></summary>
+
+Run this command from the activated environment, then select **Python (Graph RAG)** in Jupyter.
 
 ```bash
-python -m jupyterlab
+python -m ipykernel install --user --name graph-rag --display-name "Python (Graph RAG)"
 ```
 
-Open [`Test.ipynb`](Test.ipynb), select the Python environment created above, review the setup cells and execute the workflow in dependency order. If the kernel is missing, register it with `python -m ipykernel install --user --name rag-system --display-name "Python (RAG system)"`.
-
-### Example questions
-
-These are suggested test prompts, not recorded outputs.
-
-| Area | Question |
-|:--|:--|
-| Distributed systems | How do synchronous and asynchronous replication differ? |
-| Availability | What happens to a distributed system during a network partition? |
-| Scalability | When should a system use sharding rather than replication? |
-| Reliability | How can a service prevent cascading failures? |
-| AI systems | What does a knowledge graph add to vector-based retrieval? |
+</details>
 
 ## Evaluation
 
-<div align="center">
-<a href="Data/ragas_evaluation_scorecard.csv"><img src="https://img.shields.io/badge/VIEW-EVALUATION%20SCORECARD-16A34A?style=for-the-badge&amp;labelColor=0D1117" alt="View evaluation scorecard" /></a>
-<a href="Evals/"><img src="https://img.shields.io/badge/EXPLORE-EVALUATION%20CODE-2563EB?style=for-the-badge&amp;labelColor=0D1117" alt="Explore evaluation code" /></a>
-</div>
+[**Open the RAGAS scorecard**](Data/ragas_evaluation_scorecard.csv) &nbsp;·&nbsp; [Inspect the evaluation code](Evals/)
 
-A RAG system should be assessed on the evidence it retrieves as well as the answer it generates. The table below describes common RAGAS evaluation dimensions; the actual metrics and scores are defined by the evaluation implementation and CSV.
+Use the scorecard for recorded values and the evaluation code for the exact metrics. These four common checks show how to review the display-name example.
 
-| Metric | Interpretation |
-|:--|:--|
-| Faithfulness | Are answer claims supported by retrieved evidence? |
-| Answer relevancy | Does the answer address the question? |
-| Context precision | Are relevant passages prioritized? |
-| Context recall | Does retrieved evidence cover the expected answer? |
+| Check | What to ask |
+| --- | --- |
+| **Context precision** | Do passages about replica lag rank above generic database introductions? |
+| **Context recall** | Does the evidence cover both write acknowledgement and read routing? |
+| **Faithfulness** | Does the answer treat replica lag as a possibility when the evidence leaves other causes open? |
+| **Answer relevancy** | Does the answer explain how a successful save and an old value can coexist? |
 
-To reproduce results, use the dataset, metric definitions and model configuration in `Evals/`. For a fair comparison between vector-only and graph-augmented retrieval, keep the evaluation dataset and judge settings fixed. No benchmark values are asserted here; see the recorded scorecard.
+### A comparison to run
 
-## Repository structure
+Run the same questions with **vector search alone** and **vector search plus graph context**. Keep the corpus, context budget, generator and evaluator settings fixed. Compare answers side by side and record retrieval latency. For each changed answer, identify the passage that made the difference.
 
-Known project paths, including local generated artifacts:
+<details>
+<summary><strong>Four more questions to try</strong></summary>
 
-```text
-RAG-system-Design/
-├── Data/
-│   ├── processed_chunks.json
-│   ├── ragas_evaluation_scorecard.csv
-│   └── knowledge_graph.pkl           # local generated artifact
-├── Evals/                            # evaluation workflow
-├── ingestion/
-│   └── loaders.py                    # ingestion logic
-├── qdrant_db/                        # local vector index
-├── Test.ipynb                        # experiment notebook
-├── .gitignore
-└── README.md
-```
+| Topic | Prompt |
+| --- | --- |
+| Replication | How does waiting for a replica to acknowledge a write affect latency? |
+| Availability | What can a client still do when two database regions lose contact? |
+| Scaling | Would adding read replicas fix a workload dominated by writes? |
+| Resilience | How could retries turn a slow dependency into a cascading failure? |
 
-## Design trade-offs
+</details>
 
-| Decision | Benefit | Trade-off |
-|:--|:--|:--|
-| Document chunking | Focused searchable text units | Smaller chunks can lose context |
-| Vector search | Semantic similarity | Similarity is not proof of relevance |
-| Graph context | Explicit concept relationships | Graph construction and maintenance cost |
-| RAG evaluation | Repeatable quality comparisons | Depends on dataset and evaluator quality |
+<details>
+<summary><strong>Design trade-offs</strong></summary>
+
+| Choice | Benefit | What to watch |
+| --- | --- | --- |
+| Smaller chunks | Focused matches | A condition may be separated from the claim it qualifies. |
+| Vector search | Finds passages with similar meaning | Similar wording can hide a different failure mode. |
+| Graph expansion | Surfaces connected concepts | Extra hops can add irrelevant text and increase latency. |
+| Automated evaluation | Makes repeated comparisons easier | Scores depend on the test set and evaluator configuration. |
+
+</details>
 
 ## Roadmap
 
-Suggested next engineering improvements:
-
-- [ ] Pin dependencies and document exact model configuration.
-- [ ] Document how to regenerate graph and vector indexes from a sample corpus.
-- [ ] Benchmark vector-only versus graph-augmented retrieval.
-- [ ] Track retrieval latency alongside answer quality.
-- [ ] Add automated smoke tests and a reproducible entry point.
+- [ ] Pin dependencies and document the model and embedding settings.
+- [ ] Add a small corpus and a repeatable way to rebuild both indexes.
+- [ ] Compare retrieval quality and latency with graph context on and off.
+- [ ] Add a smoke test that runs one question from retrieval through evaluation.
 
 ## Contributing
 
-Suggestions, bug reports and technical discussions are welcome through [GitHub Issues](https://github.com/gothicdream/RAG-system-Design/issues). For proposed changes, open a focused pull request with a description of the implementation and testing performed.
+Found a question the system gets wrong? [Open an issue](https://github.com/gothicdream/RAG-system-Design/issues) with the question, the relevant passages and the answer you expected. Remove credentials and private data before sharing.
+
+For a pull request, describe the change, how you tested it and any effect on retrieval quality or latency.
 
 ---
 
 <div align="center">
-<h3>gothicdream / AI Engineering</h3>
-<p>Retrieval-Augmented Generation · Knowledge Graphs · System Design</p>
-<a href="https://github.com/gothicdream">GitHub profile</a> · <a href="https://github.com/gothicdream/RAG-system-Design">Project</a> · <a href="https://github.com/gothicdream/RAG-system-Design/issues">Issues</a>
-<p>If this project helps you understand RAG systems, consider leaving a star.</p>
-<img src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:2563EB,100:0D1117&amp;height=90&amp;section=footer" width="100%" alt="" />
+  <p>
+    <a href="https://github.com/gothicdream"><strong>@gothicdream</strong></a> &nbsp;·&nbsp;
+    <a href="https://github.com/gothicdream/RAG-system-Design">Repository</a> &nbsp;·&nbsp;
+    <a href="https://github.com/gothicdream/RAG-system-Design/issues">Issues</a>
+  </p>
+  <p>
+    <a href="https://github.com/gothicdream/RAG-system-Design/stargazers"><img src="https://img.shields.io/github/stars/gothicdream/RAG-system-Design?style=flat-square&amp;labelColor=101D35&amp;color=58E6C1" alt="GitHub stars" /></a>
+    <a href="https://github.com/gothicdream/RAG-system-Design/network/members"><img src="https://img.shields.io/github/forks/gothicdream/RAG-system-Design?style=flat-square&amp;labelColor=101D35&amp;color=80C7FF" alt="GitHub forks" /></a>
+    <a href="https://github.com/gothicdream/RAG-system-Design/commits/main/"><img src="https://img.shields.io/github/last-commit/gothicdream/RAG-system-Design?style=flat-square&amp;labelColor=101D35&amp;color=B6A1FF" alt="Last commit" /></a>
+  </p>
+  <a href="#readme-top"><img src="docs/readme/graph-footer.svg" width="100%" alt="gothicdream — Graph-Augmented RAG. Back to top" /></a>
 </div>
