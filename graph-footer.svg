@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="152" viewBox="0 0 1600 152" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">gothicdream · Graph-Augmented RAG</title>
+<desc id="desc">Back to the top of the README.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1=".1" x2="1" y2=".82">
+    <stop stop-color="#071122"/><stop offset=".47" stop-color="#0B1731"/><stop offset="1" stop-color="#101934"/>
+  </linearGradient>
+  <linearGradient id="route" x1="0" y1="0" x2="1" y2="0">
+    <stop stop-color="#60F1CE"/><stop offset=".46" stop-color="#75CFFF"/><stop offset="1" stop-color="#B29BFF"/>
+  </linearGradient>
+  <linearGradient id="wire" x1="0" x2="1" y1="0" y2="0">
+    <stop stop-color="#4CFBE3" stop-opacity="0"/><stop offset=".3" stop-color="#4CFBE3" stop-opacity=".52"/><stop offset=".69" stop-color="#8998FF" stop-opacity=".85"/><stop offset="1" stop-color="#B79BFF" stop-opacity=".46"/>
+  </linearGradient>
+  <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.05" fill="#AAC4FF" opacity=".18"/>
+  </pattern>
+  <radialGradient id="lagoon"><stop stop-color="#12C8BE" stop-opacity=".24"/><stop offset="1" stop-color="#12C8BE" stop-opacity="0"/></radialGradient>
+  <radialGradient id="amethyst"><stop stop-color="#7547FF" stop-opacity=".31"/><stop offset="1" stop-color="#7547FF" stop-opacity="0"/></radialGradient>
+  <radialGradient id="light"><stop stop-color="#F5FFFF" stop-opacity=".86"/><stop offset=".14" stop-color="#75CFFF" stop-opacity=".3"/><stop offset="1" stop-color="#55C7FF" stop-opacity="0"/></radialGradient>
+  <clipPath id="canvas"><rect width="1600" height="152" rx="22"/></clipPath>
+  <style>
+    .mono {font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace}
+    .route {stroke-linecap:round;stroke-dasharray:1 99;stroke-dashoffset:-23}
+    @media (prefers-reduced-motion: no-preference) {
+      .route {animation:follow 7.5s ease-in-out infinite}
+      .halo {animation:glow 4s ease-in-out infinite}
+      @keyframes follow {0%{stroke-dashoffset:1} 89%,100%{stroke-dashoffset:-99}}
+      @keyframes glow {0%,100%{opacity:.72}50%{opacity:.22}}
+    }
+  </style>
+</defs>
+<g clip-path="url(#canvas)">
+  <rect width="1600" height="152" fill="url(#bg)"/>
+  <rect width="1600" height="152" fill="url(#dots)"/>
+  <ellipse cx="1100" cy="71.44" rx="340" ry="310" fill="url(#lagoon)"/>
+  <ellipse cx="1490" cy="89.67999999999999" rx="390" ry="354" fill="url(#amethyst)"/><path d="M 490 151 C 775 72 864 123 1094 60 S 1340 27 1416 -20" fill="none" stroke="url(#wire)" stroke-width="1.28" opacity="0.54" />
+<path d="M 490 155 C 775 66 864 127 1094 64 S 1340 24 1416 -23" fill="none" stroke="url(#wire)" stroke-width="1.28" opacity="0.54" />
+<path d="M 490 159 C 775 60 864 131 1094 68 S 1340 21 1416 -26" fill="none" stroke="url(#wire)" stroke-width="1.28" opacity="0.54" />
+<path d="M 490 163 C 775 54 864 135 1094 72 S 1340 18 1416 -29" fill="none" stroke="url(#wire)" stroke-width="1.28" opacity="0.54" />
+<path d="M 490 167 C 775 48 864 139 1094 76 S 1340 15 1416 -32" fill="none" stroke="url(#wire)" stroke-width="1.28" opacity="0.54" />
+<path d="M 490 171 C 775 42 864 143 1094 80 S 1340 12 1416 -35" fill="none" stroke="url(#wire)" stroke-width="1.28" opacity="0.54" />
+<path d="M 490 175 C 775 36 864 147 1094 84 S 1340 9 1416 -38" fill="none" stroke="url(#wire)" stroke-width="1.28" opacity="0.54" />
+<path d="M 490 179 C 775 30 864 151 1094 88 S 1340 6 1416 -41" fill="none" stroke="url(#wire)" stroke-width="1.28" opacity="0.54" />
+<path d="M 490 183 C 775 24 864 155 1094 92 S 1340 3 1416 -44" fill="none" stroke="url(#wire)" stroke-width="1.28" opacity="0.54" />
+<path d="M 490 187 C 775 18 864 159 1094 96 S 1340 0 1416 -47" fill="none" stroke="url(#wire)" stroke-width="1.28" opacity="0.54" />
+<path d="M 490 191 C 775 12 864 163 1094 100 S 1340 -3 1416 -50" fill="none" stroke="url(#wire)" stroke-width="1.28" opacity="0.54" />
+<path d="M 490 195 C 775 6 864 167 1094 104 S 1340 -6 1416 -53" fill="none" stroke="url(#wire)" stroke-width="1.28" opacity="0.54" />
+<path d="M 490 199 C 775 0 864 171 1094 108 S 1340 -9 1416 -56" fill="none" stroke="url(#wire)" stroke-width="1.28" opacity="0.54" />
+<path d="M 490 203 C 775 -6 864 175 1094 112 S 1340 -12 1416 -59" fill="none" stroke="url(#wire)" stroke-width="1.28" opacity="0.54" />
+<path d="M 490 207 C 775 -12 864 179 1094 116 S 1340 -15 1416 -62" fill="none" stroke="url(#wire)" stroke-width="1.28" opacity="0.54" />
+<path d="M 490 211 C 775 -18 864 183 1094 120 S 1340 -18 1416 -65" fill="none" stroke="url(#wire)" stroke-width="1.28" opacity="0.54" />
+<path d="M 490 215 C 775 -24 864 187 1094 124 S 1340 -21 1416 -68" fill="none" stroke="url(#wire)" stroke-width="1.28" opacity="0.54" />
+
+ <g transform="translate(58 50) scale(1.29)" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M 5,19 17,4 37,12 32,32 13,35Z M 5,19 32,32 M17,4 13,35 M5,19 37,12" stroke="#60F1CE" stroke-width="2.7"/>
+    <circle cx="5" cy="19" r="4.25" fill="#60F1CE" /><circle cx="17" cy="4" r="4.25" fill="#60F1CE" /><circle cx="37" cy="12" r="4.25" fill="#60F1CE" /><circle cx="32" cy="32" r="4.25" fill="#60F1CE" /><circle cx="13" cy="35" r="4.25" fill="#60F1CE" />
+ </g><text x="138" y="90" font-size="41" fill="#F1F6FF" letter-spacing="-1.3" font-weight="bold">gothicdream</text><path d="M427 54L411 97" fill="none" stroke="#60F1CE" stroke-width="2.7" opacity="1" /><text x="456" y="87" font-size="29" fill="#C7D8F1" letter-spacing="-.75">Graph-Augmented RAG</text><path d="M858 110L932 178L1035 93 M946 54L965 -14L1124 46 M1035 93L1123 172L1221 66 M1124 46L1180 -18L1221 66" fill="none" stroke="#75CFFF" stroke-width="1.5" opacity="0.35" /><path d="M858 110 L946 54 L1035 93 L1124 46 L1221 66" fill="none" stroke="url(#route)" stroke-width="16" opacity="0.08" /><path d="M858 110 L946 54 L1035 93 L1124 46 L1221 66" fill="none" stroke="url(#route)" stroke-width="7" opacity="0.13" /><path d="M858 110 L946 54 L1035 93 L1124 46 L1221 66" fill="none" stroke="url(#route)" stroke-width="3.3" opacity="0.99" /><path d="M858 110 L946 54 L1035 93 L1124 46 L1221 66" fill="none" stroke="#FFFFFF" stroke-width="5" opacity="1" class="route" pathLength="100"/><circle cx="858" cy="110" r="16" fill="#60F1CE" fill-opacity=".15"/><circle cx="858" cy="110" r="8" fill="#061223" stroke="#60F1CE" stroke-width="2.3"/><circle cx="858" cy="110" r="3.5" fill="#60F1CE" /><circle cx="946" cy="54" r="16" fill="#60F1CE" fill-opacity=".15"/><circle cx="946" cy="54" r="8" fill="#061223" stroke="#60F1CE" stroke-width="2.3"/><circle cx="946" cy="54" r="3.5" fill="#60F1CE" /><circle cx="1035" cy="93" r="16" fill="#75CFFF" fill-opacity=".15"/><circle cx="1035" cy="93" r="8" fill="#061223" stroke="#75CFFF" stroke-width="2.3"/><circle cx="1035" cy="93" r="3.5" fill="#75CFFF" /><circle cx="1124" cy="46" r="16" fill="#B29BFF" fill-opacity=".15"/><circle cx="1124" cy="46" r="8" fill="#061223" stroke="#B29BFF" stroke-width="2.3"/><circle cx="1124" cy="46" r="3.5" fill="#B29BFF" /><circle cx="1221" cy="66" r="16" fill="#B29BFF" fill-opacity=".15"/><circle cx="1221" cy="66" r="8" fill="#061223" stroke="#B29BFF" stroke-width="2.3"/><circle cx="1221" cy="66" r="3.5" fill="#B29BFF" /><text x="1294" y="85" font-size="25" fill="#F3F9FF" class="mono" font-weight="bold" letter-spacing="1">BACK TO TOP</text><circle cx="1513" cy="76" r="30" fill="#111E39" stroke="#60F1CE" stroke-width="2"/><path d="M1513 89V63M1502 74L1513 63L1524 74" fill="none" stroke="#60F1CE" stroke-width="3.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="1" y="1" width="1598" height="150" fill="none" stroke="#92AFFF" stroke-opacity=".23" stroke-width="2" rx="21"/>
+</g>
+</svg>
